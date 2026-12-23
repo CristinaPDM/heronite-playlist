@@ -1,0 +1,46 @@
+api = 1
+id = "playlist"
+name = "Playlist"
+version = "1.0.1"
+author = "bburky (Heronite port)"
+license = "ISC"
+homepage = "https://github.com/bburky/playnite-playlist"
+description = "A manually ordered queue of games: a quick-access list, or your backlog in the order you mean to play it."
+main = "main.js"
+
+[activation]
+on = ["startup", "event:library.loaded", "event:games.changed"]
+
+[permissions.library]
+read = ["games", "playtime"]
+write = ["status"]
+
+[permissions.launch]
+control = true
+
+[[data]]
+key = "queued"
+scope = "game"
+type = "bool"
+
+[[contributes.nav_pages]]
+id = "playlist"
+label = "Playlist"
+icon = "play"
+surface = "playlist"
+
+[[contributes.game_menu]]
+id = "add"
+label = "Add to Playlist"
+command = "add"
+when = "!data.queued"
+
+[[contributes.game_menu]]
+id = "remove"
+label = "Remove from Playlist"
+command = "remove"
+when = "data.queued"
+
+[[contributes.console_shelves]]
+id = "playlist"
+label = "Playlist"
