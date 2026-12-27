@@ -112,8 +112,9 @@ export async function onSurface({ state, msg }, ctx) {
     return {
       type: "card",
       children: [
-        { type: "text", text: `${position + 1}. ${clean(game.title)}` },
-        { type: "text", text: `${playtime(game.playtimeMins)}${game.installed ? "" : " (not installed)"}` },
+        // A one-game grid is Heronite's small cover thumbnail with the title beside it.
+        { type: "gameGrid", gameKeys: [game.key] },
+        { type: "text", text: `#${position + 1}, ${playtime(game.playtimeMins)}${game.installed ? "" : " (not installed)"}` },
         {
           type: "row",
           wrap: true,
