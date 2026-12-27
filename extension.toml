@@ -1,7 +1,7 @@
 api = 1
 id = "playlist"
 name = "Playlist"
-version = "1.0.2"
+version = "1.0.3"
 author = "bburky (Heronite port)"
 license = "ISC"
 homepage = "https://github.com/bburky/playnite-playlist"

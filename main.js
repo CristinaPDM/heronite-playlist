@@ -112,9 +112,19 @@ export async function onSurface({ state, msg }, ctx) {
     return {
       type: "card",
       children: [
-        // A one-game grid is Heronite's small cover thumbnail with the title beside it.
-        { type: "gameGrid", gameKeys: [game.key] },
-        { type: "text", text: `#${position + 1}, ${playtime(game.playtimeMins)}${game.installed ? "" : " (not installed)"}` },
+        {
+          type: "row",
+          children: [
+            { type: "text", text: `#${position + 1}`},
+            { type: "gameGrid", gameKeys: [game.key] },
+          ],
+        },
+        {
+          type: "row",
+          children: [
+            { type: "text", text: `Playtime: ${playtime(game.playtimeMins)}${game.installed ? "" : " (not installed)"}`}
+          ],
+        },
         {
           type: "row",
           wrap: true,
@@ -125,7 +135,6 @@ export async function onSurface({ state, msg }, ctx) {
             button(`down-${position}`, "Down", { disabled: position === games.length - 1 }),
             button(`bottom-${position}`, "Move to bottom", { disabled: position === games.length - 1 }),
             button(`remove-${position}`, "Remove", { confirm: "Remove this game from the playlist?" }),
-            { type: "select", name: `status-${position}`, value: game.status ?? "not-played", options, onChange: "status" },
           ],
         },
       ],
